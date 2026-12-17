@@ -1,0 +1,316 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="basic-mlops" name="Kiến trúc dự kiến">
+    <mxGraphModel dx="1800" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1040" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cloud" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#aebcca;strokeWidth=2;dashed=1;dashPattern=10 7;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="1720" height="782" as="geometry" />
+        </mxCell>
+        <mxCell id="pipe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#edf8f6;strokeColor=#47a59a;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="405" width="1670" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="BASIC MLOPS  |  KIẾN TRÚC TỰ ĐỘNG HUẤN LUYỆN LẠI" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=32;fontColor=#263649;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1700" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Thiết kế dự kiến · Week 1 · AWS Academy Learner Lab · Region us-east-1 (N. Virginia)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=19;fontColor=#53667a;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="78" width="1700" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudlabel" value="AWS CLOUD  /  us-east-1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=19;fontColor=#53667a;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="198" width="1300" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="plabel" value="Amazon SageMaker Pipelines" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=25;fontColor=#087f78;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="412" width="1600" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="psub" value="Processing, Training và Evaluation: mỗi job sử dụng 1 × ml.m5.large, thực thi tuần tự." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#53667a;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="450" width="1600" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="upload" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#263649;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.323529;entryY=0;exitPerimeter=1;entryPerimeter=1;" source="user" target="s3in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uploadlab" value="Tải CSV mới" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#53667a;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="220" y="199" width="145" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#263649;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" source="s3in" target="eventbridge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="evlab" value="Object Created" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=15;fontColor=#53667a;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="268" width="130" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="invoke" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#263649;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" source="eventbridge" target="lambda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="invokelab" value="Invoke" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=15;fontColor=#53667a;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="875" y="269" width="115" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#263649;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.6497;entryY=0;exitPerimeter=1;entryPerimeter=1;" source="lambda" target="pipe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="startlab" value="StartPipelineExecution · tham số URI S3" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="710" y="370" width="420" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="read" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#347a43;strokeWidth=2.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="364" as="sourcePoint" />
+            <mxPoint x="90" y="539" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="130" y="380" />
+              <mxPoint x="77" y="380" />
+              <mxPoint x="77" y="539" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="readlab" value="Đọc CSV" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=14;fontColor=#347a43;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="363" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p_t" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#263649;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" source="processing" target="training">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p_t_lab" value="Train / val" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=14;fontColor=#53667a;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="342" y="510" width="80" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_e" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#263649;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" source="training" target="evaluation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_e_lab" value="Model" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=14;fontColor=#53667a;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="675" y="510" width="85" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#263649;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" source="evaluation" target="condition">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c_lab" value="Metrics" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=14;fontColor=#53667a;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="510" width="70" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#087f78;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" source="condition" target="register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r_lab" value="Đạt" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#087f78;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="510" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c_no" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#b34444;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" source="condition" target="skip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_no_lab" value="Không đạt" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=15;fontColor=#b34444;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="620" width="115" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="write0" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#347a43;strokeWidth=2.4;endArrow=none;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="215" y="595" as="sourcePoint" />
+            <mxPoint x="215" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="write1" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#347a43;strokeWidth=2.4;endArrow=none;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="595" as="sourcePoint" />
+            <mxPoint x="550" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="write2" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#347a43;strokeWidth=2.4;endArrow=none;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="885" y="595" as="sourcePoint" />
+            <mxPoint x="885" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bus" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#347a43;strokeWidth=2.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="885" y="630" as="sourcePoint" />
+            <mxPoint x="215" y="805" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="215" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="writelabel" value="Ghi dữ liệu đã xử lý, model artifact và kết quả đánh giá vào S3" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#347a43;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="230" y="638" width="730" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="roleedge" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#386cb0;strokeWidth=2.4;endArrow=block;endFill=1;dashed=1;dashPattern=9 7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="805" as="sourcePoint" />
+            <mxPoint x="650" y="755" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="logedge" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#943d80;strokeWidth=2.4;endArrow=block;endFill=1;dashed=1;dashPattern=9 7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1050" y="755" as="sourcePoint" />
+            <mxPoint x="1050" y="805" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="registryedge" value="" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#087f78;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" source="register" target="registry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reglabel" value="Tạo model package&lt;br&gt;version mới" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#087f78;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="690" width="173" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#53667a;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="119" width="270" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="user_title" value="Người dùng" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#53667a;fontStyle=1;spacing=0;" vertex="1" parent="user">
+          <mxGeometry x="10.0" y="6.0" width="250" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="s3in" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#f3faf2;strokeColor=#347a43;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="250" width="340" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="s3in_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#347a43;strokeColor=#347a43;strokeWidth=0;" vertex="1" parent="s3in" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="s3in_title" value="Amazon S3" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#347a43;fontStyle=1;spacing=0;" vertex="1" parent="s3in">
+          <mxGeometry x="28.0" y="9.0" width="297" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s3in_sub" value="raw-data/data_v1.csv · data_v2.csv&lt;br&gt;evaluation/test.csv (tập cố định)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="s3in">
+          <mxGeometry x="28.0" y="47.0" width="297" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="eventbridge" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#fdf4fa;strokeColor=#943d80;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="560" y="250" width="315" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="eventbridge_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#943d80;strokeColor=#943d80;strokeWidth=0;" vertex="1" parent="eventbridge" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="eventbridge_title" value="Amazon EventBridge" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#943d80;fontStyle=1;spacing=0;" vertex="1" parent="eventbridge">
+          <mxGeometry x="28.0" y="9.0" width="272" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="eventbridge_sub" value="Object Created&lt;br&gt;Lọc raw-data/ và file .csv" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="eventbridge">
+          <mxGeometry x="28.0" y="47.0" width="272" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#c56514;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="990" y="250" width="320" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#c56514;strokeColor=#c56514;strokeWidth=0;" vertex="1" parent="lambda" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_title" value="AWS Lambda" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#c56514;fontStyle=1;spacing=0;" vertex="1" parent="lambda">
+          <mxGeometry x="28.0" y="9.0" width="277" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_sub" value="Đọc bucket / object key&lt;br&gt;Gọi StartPipelineExecution" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="lambda">
+          <mxGeometry x="28.0" y="47.0" width="277" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="trigger_note" value="Dữ liệu mới được tải lên S3.&lt;br&gt;Lần 2: tích lũy dữ liệu v1 + v2.&lt;br&gt;Không dùng test để huấn luyện." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#53667a;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="255" width="350" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="processing" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#087f78;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="489" width="250" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="processing_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#087f78;strokeColor=#087f78;strokeWidth=0;" vertex="1" parent="processing" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="processing_title" value="1 · Processing" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#087f78;fontStyle=1;spacing=0;" vertex="1" parent="processing">
+          <mxGeometry x="28.0" y="9.0" width="207" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="processing_sub" value="Tiền xử lý, mã hóa&lt;br&gt;Chia train / validation" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="processing">
+          <mxGeometry x="28.0" y="47.0" width="207" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="training" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#087f78;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="425" y="489" width="250" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="training_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#087f78;strokeColor=#087f78;strokeWidth=0;" vertex="1" parent="training" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="training_title" value="2 · Training" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#087f78;fontStyle=1;spacing=0;" vertex="1" parent="training">
+          <mxGeometry x="28.0" y="9.0" width="207" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="training_sub" value="XGBoost Regression&lt;br&gt;Dự đoán giá trị mua hàng" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="training">
+          <mxGeometry x="28.0" y="47.0" width="207" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluation" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#087f78;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="760" y="489" width="250" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluation_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#087f78;strokeColor=#087f78;strokeWidth=0;" vertex="1" parent="evaluation" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluation_title" value="3 · Evaluation" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#087f78;fontStyle=1;spacing=0;" vertex="1" parent="evaluation">
+          <mxGeometry x="28.0" y="9.0" width="207" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluation_sub" value="RMSE, MAE, R²&lt;br&gt;Kết quả evaluation.json" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="evaluation">
+          <mxGeometry x="28.0" y="47.0" width="207" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="condition" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff6da;strokeColor=#bd8c26;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="484" width="200" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="cond_title" value="4 · Condition" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=19;fontColor=#916617;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="513" width="170" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cond_sub" value="RMSE đạt ngưỡng?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="540" width="170" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="register" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#087f78;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="489" width="320" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="register_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#087f78;strokeColor=#087f78;strokeWidth=0;" vertex="1" parent="register" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="register_title" value="5 · RegisterModel" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#087f78;fontStyle=1;spacing=0;" vertex="1" parent="register">
+          <mxGeometry x="28.0" y="9.0" width="277" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="register_sub" value="Đăng ký mô hình&lt;br&gt;đạt tiêu chuẩn đánh giá" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="register">
+          <mxGeometry x="28.0" y="47.0" width="277" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="skip" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#fff0ef;strokeColor=#b34444;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="660" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="skip_text" value="Kết thúc · Không đăng ký" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#b34444;fontStyle=1;spacing=0;" vertex="1" parent="skip">
+          <mxGeometry x="8.0" y="9.0" width="224" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="s3out" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#f3faf2;strokeColor=#347a43;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="85" y="805" width="355" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="s3out_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#347a43;strokeColor=#347a43;strokeWidth=0;" vertex="1" parent="s3out" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s3out_title" value="Amazon S3 · cùng bucket" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#347a43;fontStyle=1;spacing=0;" vertex="1" parent="s3out">
+          <mxGeometry x="28.0" y="9.0" width="312" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s3out_sub" value="processed-data/ · model-artifacts/&lt;br&gt;evaluation/ · scripts/" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="s3out">
+          <mxGeometry x="28.0" y="47.0" width="312" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="iam" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#f0f5fc;strokeColor=#386cb0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="485" y="805" width="335" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="iam_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#386cb0;strokeColor=#386cb0;strokeWidth=0;" vertex="1" parent="iam" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="iam_title" value="AWS IAM · LabRole" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#386cb0;fontStyle=1;spacing=0;" vertex="1" parent="iam">
+          <mxGeometry x="28.0" y="9.0" width="292" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="iam_sub" value="Quyền thực thi cho&lt;br&gt;Lambda và SageMaker" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="iam">
+          <mxGeometry x="28.0" y="47.0" width="292" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="logs" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#fdf4fa;strokeColor=#943d80;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="865" y="805" width="365" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#943d80;strokeColor=#943d80;strokeWidth=0;" vertex="1" parent="logs" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_title" value="Amazon CloudWatch" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#943d80;fontStyle=1;spacing=0;" vertex="1" parent="logs">
+          <mxGeometry x="28.0" y="9.0" width="322" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_sub" value="Logs / metrics&lt;br&gt;Lambda và các job SageMaker" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="logs">
+          <mxGeometry x="28.0" y="47.0" width="322" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="registry" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#edf8f6;strokeColor=#087f78;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="805" width="400" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="registry_stripe" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=1;fillColor=#087f78;strokeColor=#087f78;strokeWidth=0;" vertex="1" parent="registry" connectable="0">
+          <mxGeometry x="12.0" y="15.0" width="7" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="registry_title" value="SageMaker Model Registry" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=23;fontColor=#087f78;fontStyle=1;spacing=0;" vertex="1" parent="registry">
+          <mxGeometry x="28.0" y="9.0" width="357" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="registry_sub" value="Model Package Group&lt;br&gt;Version 1, 2, ... (dự kiến)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=17;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="registry">
+          <mxGeometry x="28.0" y="47.0" width="357" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" value="→  Luồng xử lý và điều phối" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#263649;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="979" width="410" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" value="→  Luồng đọc / ghi dữ liệu" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#347a43;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="470" y="979" width="390" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" value="⇢  Quyền thực thi" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#386cb0;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="870" y="979" width="370" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="legend4" value="⇢  Giám sát và ghi log" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans;fontSize=16;fontColor=#943d80;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="979" width="490" height="37" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
